@@ -1,76 +1,51 @@
 # PairwiseCorrectness
 
-## Overview
+Research implementation for **What Drives Pairwise Program Correctness Ranking? A Multilingual Empirical Study of Evaluation Leakage, Representations, Specifications, and Graph Structure.**
 
-Research implementation for:
-
-**What Drives Pairwise Program Correctness Ranking?
-A Multilingual Empirical Study of Evaluation Leakage,
-Representations, Specifications, and Graph Structure.**
-
-The study investigates evaluation leakage, representation
-learning, specification correspondence and graph structure
-in multilingual program correctness ranking.
+The study examines evaluation leakage, pretrained representations, specification correspondence and graph structure in multilingual program correctness ranking.
 
 ## Confirmatory evaluation
 
-- Six programming languages
-- 7,905 held-out program pairs
-- 400 connected components
-- 30 locked neural checkpoints
-- 37 prediction sets
-- 253,395 frozen predictions
-- Five primary statistical contrasts
-- 10,000 shared component bootstrap resamples
+- Six programming languages: C, C++, Java, JavaScript, Python and Ruby.
+- Four matched reuse regimes, each containing 39,050 program pairs.
+- 7,905 held-out pairs across 400 connected components.
+- 30 locked neural checkpoints used in the study.
+- 37 prediction sets containing 253,395 frozen predictions.
+- Five primary statistical contrasts with 10,000 shared component-bootstrap resamples.
+
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| `src/` | Core research implementation |
+| `experiments/` | Experimental and training scripts |
+| `configs/` | Experimental configuration files |
+| `dependencies/` | Bundled parser implementations and licenses |
+| `environment/` | Pinned statistical and parser dependencies |
+| `reproduction/` | Statistical replay implementation |
+| `results/` | Aggregate numerical results and diagnostics |
+| `verification/` | Statistical replay and parser verification records |
 
 ## Statistical reproduction
 
-Python 3.9.25 was used for the verified statistical replay.
+The statistical replay was verified using Python 3.9.25 in the original computing environment.
 
-Install the statistical dependencies:
+```bash
+python -m pip install -r environment/requirements-statistics.txt
+```
 
-    python -m pip install -r environment/requirements-statistics.txt
+The replay script accepts the complete frozen research archive as input and writes results to a new output directory:
 
-With the complete frozen research archive available:
+```bash
+bash reproduction/reproduce_statistics.sh ARCHIVE_DIR OUTPUT_DIR
+```
 
-    bash reproduction/reproduce_statistics.sh ARCHIVE_DIR OUTPUT_DIR
+The input archive must contain the frozen predictions, evaluation labels, protocol, reference results and original analyzer in the expected directory structure. The archive itself is not included in this repository. Statistical replay recalculates metrics and uncertainty intervals from recorded predictions; it does not retrain models or regenerate predictions.
 
-The statistical replay requires the archived predictions,
-labels, protocol and original analysis implementation.
+## Results and verification
 
-The complete archive is not bundled in this source directory.
+Aggregate performance tables and statistical contrasts are available in [`results/`](results/). The verified statistical replay reproduced four performance tables, five primary contrasts and 50,000 bootstrap contrast values exactly. The verification records also document AST parser smoke tests across six languages and DFG extraction smoke tests across four languages.
 
-## Results
+## License and upstream resources
 
-Aggregate performance tables and statistical contrasts
-are provided in results/.
-
-The statistical replay reproduced all four performance tables,
-five primary contrasts and 50,000 bootstrap contrast values
-exactly in the original environment.
-
-Independent-machine reproduction has not yet been verified.
-
-## Availability
-
-This is a release candidate pending final artifact integration,
-portability checks and redistribution approval.
-
-No permanent archive identifier is currently assigned.
-
-See THIRD_PARTY.md for upstream resources and licensing notes.
-
-
-## Scope of released materials
-
-The repository provides research implementations,
-experimental configurations, aggregate numerical results
-and statistical reproduction tools.
-
-Manuscript production files and manuscript-specific
-visualization assets are not part of this distribution.
-
-Exact statistical reproduction from frozen predictions
-has been verified in the original computing environment.
-End-to-end retraining and independent-machine reproduction
-have not yet been verified.
+See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md) for software licensing and upstream resource information. Bundled third-party parser code retains its original license notices.
