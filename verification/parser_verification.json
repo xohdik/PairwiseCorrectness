@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "bundled_dfg_import_verified": true,
+  "synthetic_fixture_results": {
+    "python": {
+      "passed": true,
+      "dfg_records": 4
+    },
+    "java": {
+      "passed": true,
+      "dfg_records": 7
+    },
+    "ruby": {
+      "passed": true,
+      "dfg_records": 4
+    },
+    "javascript": {
+      "passed": true,
+      "dfg_records": 4
+    }
+  },
+  "private_repository_required_for_test": false,
+  "historical_graph_equivalence_verified": false,
+  "training_performed": false,
+  "inference_performed": false
+}

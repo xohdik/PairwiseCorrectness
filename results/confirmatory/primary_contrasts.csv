@@ -1,0 +1,6 @@
+contrast,macro_f1_difference,ci99_lower,ci99_upper,excludes_zero,direction,bootstrap_replicates,components,multiplicity
+M1 minus TF-IDF,-0.007686310783770023,-0.023044919069028103,0.007985373973241984,False,inconclusive,10000,400,Bonferroni_5
+M1 minus Random-M1,0.044799850467509894,0.029278614664919395,0.06048594155990561,True,positive,10000,400,Bonferroni_5
+Specification correspondence interaction,0.0015629182535213948,-0.003636267434922518,0.0066655533429801715,False,inconclusive,10000,400,Bonferroni_5
+G-AST minus G-Rewire,4.179283993122063e-05,-0.005647873158247433,0.00580335711588326,False,inconclusive,10000,400,Bonferroni_5
+G-AST minus G-Seq,0.002981136672322804,-0.004127952178099825,0.009980095328142136,False,inconclusive,10000,400,Bonferroni_5

@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "3d1a5fdbc06007ad923688874e9198e2b8a2d670e46335daf05459ba642242d1",
+  "problems": 1772,
+  "sample_input_and_expected_hashes_verified": 1772,
+  "counts": {
+    "automated_screen_only": 1417,
+    "paired_sample_alignment": 1749,
+    "japanese_text": 380,
+    "needs_semantic_review": 352,
+    "flag:floating_point": 43,
+    "flag:numerical_or_rounding": 90,
+    "previously_unflagged_now_flagged": 209,
+    "flag:alternative_or_constructive": 219,
+    "flag:format_or_checker": 54,
+    "flag:sample_pair_not_confirmed": 23,
+    "flag:multiple_valid_outputs": 79,
+    "flag:format_sensitive": 28,
+    "source_reviewed_sample_rule": 3
+  },
+  "human_approved": 0,
+  "official_judge_verified": 0,
+  "scope": "Automated conservative screening plus three source-reviewed sample-specific policies. Not a completed independent human or official-judge audit.",
+  "manifest_sha256": "66d0b5d3dd627223aec554de6e5af724f507865bc13e81a6cd2870f4069b93d3"
+}

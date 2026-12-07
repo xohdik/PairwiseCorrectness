@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "test_pairs": 7905,
+  "prediction_sets": 37,
+  "predictions": 253395,
+  "primary_contrasts": 5,
+  "bootstrap_values_verified": 50000,
+  "repository_working_directory_required": false,
+  "same_server_environment": true,
+  "independent_machine_verified": false,
+  "training_performed": false,
+  "inference_performed": false
+}

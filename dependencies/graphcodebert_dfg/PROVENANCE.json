@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/microsoft/CodeBERT",
+  "commit": "c0de43d3aaf38e89290f1efb771f8de845e7a489",
+  "upstream_directory": "GraphCodeBERT/codesearch/parser",
+  "license": "MIT",
+  "license_sha256": "7c77a44a8acd9b41fdc209864a8016b3d430b5d0e09309818d5b7444336df744",
+  "verified_source_files": {
+    "DFG.py": "39a71a0be6d481443b13ca25709393a650b1b00c741d7187dd559a353489eb31",
+    "utils.py": "4a97a56b26787b0c38d7aae4a945369838cb7c7897db99a225dd68630d61e4e4",
+    "__init__.py": "3cad32761e5f244a36791a243b9e118132fccedf6f8750b275328fe0e3bdeb2c"
+  },
+  "local_build_script_included": false,
+  "compiled_binary_included": false,
+  "runtime_equivalence_verified": false
+}

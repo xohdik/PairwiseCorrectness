@@ -1,0 +1,107 @@
+{
+  "accepted_reuse_limit": 1,
+  "checkpoint_selection": "Maximum validation macro-F1",
+  "cohort_sha256": "6aca6c6b9d6d0cc014b030148ab26c6da988b32eeb8fa5152a78b1e467ba5ada",
+  "confirmatory_outer_fold": 0,
+  "development_protocol_sha256": "602a4120d694815bd2b124078f40b23e938ab227bb35009e4f0ddce4858c03a9",
+  "exploratory_script_sha256": {
+    "build_embedding_cache.py": "901a390e28a35f704a76fdf4b05386862bc6a7cc21a6cc89914dcd5f038e4c2f",
+    "build_structural_cache.py": "b18c153a4753f19cbf56412b95460872cb50278ca3925f573692f73d9fcc0957",
+    "controlled_leakage_pilot.py": "7a6f69b01a8a75aa03141ec7fbe42ac9db55c5ca4373746718af03247ba86b22",
+    "random_encoder_control.py": "06737876b727eee668c740fc3bc3b1c195a5067bcc9db1e0900fd59f1bca47d0",
+    "scratch_graph_sweep.py": "c87e9b6637ada9b3a4817183beff855e023bb2797ecc1b7cfa621e7f5b57dd33",
+    "train_coderanker_binary.py": "0ab9cc467aba1ec98cb4420b70df2dbb575086f6d845306d1a5cd74a5aa27028",
+    "train_cross_attention_pilot.py": "ee5543838e7baf2eb27842232da4dea6623f83c4bf00b7bbf23463af64c0570c",
+    "train_pairwise_pilot.py": "6d97eea1195222eb281fa9a34bcae111380510966b46a9694ef9e439b8bb00d3",
+    "train_structural_pilot.py": "77f1a23b3f3eb9d10969b05b3c645f0e23d4334e0ba8b2a309316c8fc6dfbdaf"
+  },
+  "models": [
+    "TF-IDF",
+    "M1",
+    "Random-M1",
+    "XTrue",
+    "XPerm",
+    "G-AST",
+    "G-Rewire",
+    "G-Seq",
+    "CodeRanker-Binary",
+    "Scratch-GAT"
+  ],
+  "partition_counts": {
+    "test": 7905,
+    "train": 24895,
+    "validation": 6250
+  },
+  "primary_cohort": "${PAIRWISE_AUDIT_ROOT}/primary_cohort_v1_20261204_154801",
+  "primary_contrasts": [
+    "M1 minus TF-IDF",
+    "M1 minus Random-M1",
+    "Specification correspondence interaction",
+    "G-AST minus G-Rewire",
+    "G-AST minus G-Seq"
+  ],
+  "primary_metric": "macro_f1",
+  "protocol_version": "confirmatory-1.0.0",
+  "rules": {
+    "fit_normalization_on_training_only": true,
+    "fit_vocabulary_on_training_only": true,
+    "no_test_based_sample_exclusion": true,
+    "no_test_hyperparameter_tuning": true,
+    "no_test_seed_selection": true,
+    "no_test_threshold_tuning": true,
+    "preserve_all_completed_runs": true,
+    "test_predictions_generated_after_checkpoint_freeze": true
+  },
+  "scope_amendments": {
+    "additional_optional_experiments": "Excluded",
+    "full_external_functional_execution": "Deferred",
+    "single_confirmatory_fold": "Other outer folds overlap previously examined development data",
+    "three_seeds_instead_of_five": "Limit confirmatory scope before test evaluation"
+  },
+  "scratch_graph_configurations": {
+    "java": {
+      "embedding_dim": 64,
+      "learning_rate": 0.0003,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "validation_macro_f1": 0.5254275877857341
+    },
+    "python": {
+      "embedding_dim": 128,
+      "learning_rate": 0.001,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "validation_macro_f1": 0.5255190841013332
+    }
+  },
+  "scratch_summary_sha256": "c644bff9bd7bc0da11c926f34c5ec1561cd5a9a8f77647493eda33024f0ccb2b",
+  "secondary_metrics": [
+    "accuracy",
+    "roc_auc",
+    "tie_neutral_accuracy"
+  ],
+  "split_seed": 2026,
+  "statistics": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 2026,
+    "bootstrap_unit": "connected_component",
+    "interval_interpretation": "Conditional on fitted checkpoints",
+    "multiplicity_method": "Bonferroni across five primary contrasts",
+    "primary_interval_level": 0.99,
+    "seed_aggregation": "mean of per-seed metrics",
+    "seed_variability": "sample standard deviation"
+  },
+  "status": "frozen",
+  "test_based_selection": false,
+  "training_seeds": [
+    42,
+    123,
+    456
+  ]
+}

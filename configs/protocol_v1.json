@@ -1,0 +1,20 @@
+{
+  "protocol_version": "1.0.0",
+  "status": "proposed",
+  "languages": [
+    "python", "cpp", "java",
+    "c", "ruby", "javascript"
+  ],
+  "training_seeds": [42, 123, 456, 789, 2026],
+  "robustness_seeds": [7, 17, 101, 3407, 9999],
+  "split_seed": 2026,
+  "sampling_seed": 42,
+  "outer_folds": 5,
+  "inner_validation_fraction": 0.20,
+  "group_by_problem": true,
+  "group_shared_code_entities": true,
+  "selection_metric": "validation_macro_f1",
+  "test_based_selection": false,
+  "accepted_reuse_limits": [1, 2, 3, 5],
+  "specification_modes": ["absent", "present"]
+}
