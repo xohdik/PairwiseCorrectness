@@ -28,23 +28,23 @@ The study examines evaluation leakage, pretrained representations, specification
 
 ## Statistical reproduction
 
-The statistical replay was verified using Python 3.9.25 in the original computing environment.
+The versioned [statistical reproduction archive (Zenodo v1)](https://doi.org/10.5281/zenodo.24948829) contains 156,200 pair-list records across four reuse regimes, partition assignments, held-out labels, 253,395 frozen predictions, reference results, bootstrap arrays and the statistical replay implementation.
+
+Download and extract the archive from Zenodo. From the extracted directory, run the following commands using Python 3.9.25:
 
 ```bash
-python -m pip install -r environment/requirements-statistics.txt
+python -m pip install -r requirements.txt
+sha256sum -c MANIFEST.sha256
+bash reproduce.sh /path/to/new/output
 ```
 
-The replay script accepts the complete frozen research archive as input and writes results to a new output directory:
+The output directory must not already exist and must be outside the extracted archive. Statistical replay recalculates metrics and uncertainty intervals from recorded predictions. It does not retrain models or regenerate predictions.
 
-```bash
-bash reproduction/reproduce_statistics.sh ARCHIVE_DIR OUTPUT_DIR
-```
-
-The input archive must contain the frozen predictions, evaluation labels, protocol, reference results and original analyzer in the expected directory structure. The archive itself is not included in this repository. Statistical replay recalculates metrics and uncertainty intervals from recorded predictions; it does not retrain models or regenerate predictions.
+DOI: [10.5281/zenodo.24948829](https://doi.org/10.5281/zenodo.24948829).
 
 ## Results and verification
 
-Aggregate performance tables and statistical contrasts are available in [`results/`](results/). The verified statistical replay reproduced four performance tables, five primary contrasts and 50,000 bootstrap contrast values exactly. The verification records also document AST parser smoke tests across six languages and DFG extraction smoke tests across four languages.
+Aggregate performance tables and statistical contrasts are available in [`results/`](results/). The metadata-only archive was verified by statistical replay in the original computing environment: all four performance tables, five primary contrasts, component-bootstrap weights and 50,000 bootstrap contrast values were reproduced exactly. The verification records also document AST parser smoke tests across six languages and DFG extraction smoke tests across four languages.
 
 ## License and upstream resources
 
