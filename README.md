@@ -28,7 +28,7 @@ The study examines evaluation leakage, pretrained representations, specification
 
 ## Statistical reproduction
 
-The [statistical reproduction archive](https://doi.org/10.5281/zenodo.24964482) contains the confirmatory and supplementary numerical evidence, recorded predictions, reference results, bootstrap arrays and replay implementations.
+The [statistical reproduction archive](https://doi.org/10.5281/zenodo.24976475) contains confirmatory, supplementary and follow-up numerical evidence, including frozen predictions, reference results, bootstrap arrays and replay implementations for the first two archives.
 
 ### Confirmatory analysis
 
@@ -44,7 +44,7 @@ The archive contains 156,200 pair-list records across four reuse regimes, partit
 
 ### Supplementary analyses
 
-Download and extract `PairwiseCorrectness_Revision_Supplement.tar.gz` from the same deposit. In the extracted `revision_supplement` directory, use the Python version specified in `environment.json`:
+Download and extract `PairwiseCorrectness_Supplementary_Artifacts.tar.gz` from the same deposit. In the extracted `revision_supplement` directory, use the Python version specified in `environment.json`:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -60,9 +60,9 @@ Both replay commands require an output directory that does not exist and is outs
 
 ## Archive scope and provenance
 
-The linked archive supports statistical replay of the confirmatory evaluation and the earlier supplementary analyses. It does not yet contain the prediction-level artifacts for the later neural submitter-purge and style-suppression follow-up analyses reported in the current manuscript. Full end-to-end retraining and independent-machine reproduction are not claimed. The existing archive filenames and extraction paths are retained for compatibility.
+The consolidated deposit also includes `PairwiseCorrectness_Followup_Artifacts.tar.gz` (SHA-256 `a1ed233c72c5edad9a11dec5c87c861451eac95d12c1c049e6a4729b642f4e17`). It contains 23 frozen prediction sets (181,815 predictions), held-out labels, integer component indices, shared bootstrap arrays, collision flags, 3,252 instruction-model observations, matched baseline scores and reference results. All ten primary follow-up contrasts, five collision-sensitivity contrasts, three instruction-model evaluations and four matched baselines passed statistical replay on the study server before numerical export. The follow-up archive includes a checksum manifest and numerical inputs but no standalone follow-up replay script. Full end-to-end retraining, inference reproduction and independent-machine reproduction are not claimed. Original extraction paths and replay script names are preserved for compatibility. Retain the dataset license notice.
 
-The latest manuscript's [submitter and style aggregate tables](results/supplementary/README.md#retrospective-submitter-and-style-interventions) and [LLM protocol notes](experiments/llm_protocol/README.md) are also available here. These tables are manuscript numerical exports, not an additional prediction-level replay archive.
+The latest manuscript's [submitter and style aggregate tables](results/supplementary/README.md#retrospective-submitter-and-style-interventions) and [LLM protocol notes](experiments/llm_protocol/README.md) are also available here. These tables are manuscript numerical exports; the associated frozen numerical evidence is in the follow-up archive.
 
 ## Results and verification
 

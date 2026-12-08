@@ -1,6 +1,6 @@
 # Supplementary evidence
 
-Published archive: https://doi.org/10.5281/zenodo.24964482
+Published archive: https://doi.org/10.5281/zenodo.24976475
 
 Supplement SHA-256: `2b58a73504b4042c192fa6ccefc4c304fdd21d1cc628772ff3ed9e1ea4b60779`.
 
@@ -41,4 +41,4 @@ The following files are byte-identical numerical exports from the current manusc
 - [Language-specific scores](style_by_language.csv): unmasked and normalized inputs.
 - [Secondary lexical comparison](style_secondary_lexical.json): nominal 95% intervals.
 
-Pretrained minus random after submitter purging: +3.023 pp [1.709, 4.321]. After style suppression: +2.492 pp [1.055, 3.983]. The intervals are conditional on fitted models; the style transformation is not semantics-preserving. These aggregate exports do not establish prediction-level reproducibility. Additional frozen predictions, replay inputs and server provenance remain outside the linked Zenodo deposit.
+Pretrained minus random after submitter purging: +3.023 pp [1.709, 4.321]. After style suppression: +2.492 pp [1.055, 3.983]. The intervals are conditional on fitted models; the style transformation is not semantics-preserving. The consolidated deposit includes the follow-up numerical archive with 181,815 frozen predictions, held-out labels, bootstrap arrays, collision flags, reference statistics and source fingerprints. All ten primary follow-up contrasts and five collision-sensitivity contrasts were reproduced from frozen predictions on the study server before export. The archive does not include a standalone follow-up replay script or raw source data.
