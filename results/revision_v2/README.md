@@ -1,4 +1,4 @@
-# Revision v2 supplementary evidence
+# Supplementary evidence
 
 Published archive: https://doi.org/10.5281/zenodo.24964482
 
@@ -11,7 +11,7 @@ The following selected values summarize the verified experiment outputs. Exact r
 | Component concentration | Largest component: 3.67% of held-out pairs; pretraining advantage after excluding ten largest components: 4.33 percentage points |
 | Submitter-only ranking | Validation macro-F1 0.5826 |
 | Submitter-disjoint vs matched TF-IDF | -0.048 pp; nominal 95% component-bootstrap interval [-0.936, 0.872] pp |
-| Original TF-IDF | Validation macro-F1 0.616748 |
+| Unmasked TF-IDF | Validation macro-F1 0.616748 |
 | Identifier-masked TF-IDF | 0.616479 |
 | Identifier/comment-masked TF-IDF | 0.616140 |
 | Whitespace-only | 0.548640 |
@@ -24,10 +24,10 @@ The following selected values summarize the verified experiment outputs. Exact r
 | Synthetic specification control | XTrue 100% accuracy; M1 50% |
 | Synthetic graph control | G-AST 100% accuracy; G-Seq 50% near-tie-neutral accuracy |
 
-There were 25 additional model fits (nine lexical, four random-encoder heads, twelve synthetic heads) and nine additional external inference runs (5,904 predictions). The original confirmatory evaluation is unchanged.
+There were 25 additional model fits (nine lexical, four random-encoder heads, twelve synthetic heads) and nine additional external inference runs (5,904 predictions). The confirmatory evaluation uses 7,905 held-out pairs.
 
-All 281 supplementary statistical verification checks passed in the original environment, including replay after archive extraction. The supplementary replay verifies overall B1-B3 model metrics and selected contrasts, B4 external transfer metrics and intervals, and B5 synthetic-control metrics. Phase A diagnostics and some subgroup and training-composition summaries are provided as aggregate evidence rather than independently replayed.
+All 281 supplementary statistical verification checks passed in the study computing environment, including replay after archive extraction. The supplementary replay verifies submitter, lexical and random-encoder metrics and selected contrasts, external transfer metrics and intervals, and synthetic-control metrics. Descriptive component diagnostics and some subgroup and training-composition summaries are provided as aggregate evidence rather than independently replayed.
 
-Interpretation: development analyses are exploratory; component-bootstrap intervals are conditional on fitted models and do not account for every cross-component submitter dependency. The external comparison is descriptive and uses a previously examined benchmark. Synthetic controls establish instrument sensitivity on the planted tasks, not semantic understanding on CodeNet. The graph control tests the prediction head, not AST extraction fidelity.
+Interpretation: development analyses are exploratory; component-bootstrap intervals are conditional on fitted models and do not account for every cross-component submitter dependency. The external comparison is descriptive and uses a benchmark examined during development. Synthetic controls establish instrument sensitivity on the planted tasks, not semantic understanding on CodeNet. The graph control tests the prediction head, not AST extraction fidelity.
 
 Underlying dataset rights and license terms remain those of the upstream providers; see the dataset license notice in the published archive.
