@@ -1,8 +1,8 @@
 # PairwiseCorrectness
 
-Research implementation for **Evaluation Leakage and Predictive Signals in Pairwise Program Correctness Ranking: A Multilingual Empirical Study.**
+Research implementation for **Evaluation Leakage and Predictive Signals in Pairwise Judge-Acceptance Ranking: A Multilingual Empirical Study.**
 
-The study examines evaluation leakage, pretrained representations, specification correspondence and graph structure in multilingual program correctness ranking.
+The study examines evaluation leakage, pretrained representations, specification correspondence and graph structure in multilingual pairwise judge-acceptance ranking (relative ranking of accepted and wrong-answer implementations, not a correctness guarantee).
 
 ## Confirmatory evaluation
 
@@ -58,9 +58,13 @@ The supplementary evidence covers component concentration, submitter overlap, le
 
 Both replay commands require an output directory that does not exist and is outside the extracted archive. Statistical replay recalculates metrics and uncertainty intervals from recorded predictions; it does not retrain models or regenerate predictions. Some descriptive diagnostics are provided as aggregate evidence.
 
+## Archive scope and provenance
+
+The linked archive supports statistical replay of the confirmatory evaluation and the earlier supplementary analyses. It does not yet contain the prediction-level artifacts for the later neural submitter-purge and style-suppression follow-up analyses reported in the current manuscript. Full end-to-end retraining and independent-machine reproduction are not claimed. The existing archive filenames and extraction paths are retained for compatibility.
+
 ## Results and verification
 
-Aggregate performance tables and statistical contrasts are available in [results](results/), including the [supplementary findings](results/revision_v2/README.md). Development analyses are exploratory, and the external benchmark was examined during development. Synthetic positive controls measure instrument sensitivity rather than real-world semantic reasoning.
+Aggregate performance tables and statistical contrasts are available in [results](results/), including the [supplementary findings](results/supplementary/README.md). Development analyses are exploratory, and the external benchmark was examined during development. Synthetic positive controls measure instrument sensitivity rather than real-world semantic reasoning.
 
 The verification records also document AST parser smoke tests across six languages and DFG extraction smoke tests across four languages.
 
