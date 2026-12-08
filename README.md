@@ -62,6 +62,8 @@ Both replay commands require an output directory that does not exist and is outs
 
 The linked archive supports statistical replay of the confirmatory evaluation and the earlier supplementary analyses. It does not yet contain the prediction-level artifacts for the later neural submitter-purge and style-suppression follow-up analyses reported in the current manuscript. Full end-to-end retraining and independent-machine reproduction are not claimed. The existing archive filenames and extraction paths are retained for compatibility.
 
+The latest manuscript's [submitter and style aggregate tables](results/supplementary/README.md#retrospective-submitter-and-style-interventions) and [LLM protocol notes](experiments/llm_protocol/README.md) are also available here. These tables are manuscript numerical exports, not an additional prediction-level replay archive.
+
 ## Results and verification
 
 Aggregate performance tables and statistical contrasts are available in [results](results/), including the [supplementary findings](results/supplementary/README.md). Development analyses are exploratory, and the external benchmark was examined during development. Synthetic positive controls measure instrument sensitivity rather than real-world semantic reasoning.

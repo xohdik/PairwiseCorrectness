@@ -31,3 +31,14 @@ All 281 supplementary statistical verification checks passed in the study comput
 Interpretation: development analyses are exploratory; component-bootstrap intervals are conditional on fitted models and do not account for every cross-component submitter dependency. The external comparison is descriptive and uses a benchmark examined during development. Synthetic controls establish instrument sensitivity on the planted tasks, not semantic understanding on CodeNet. The graph control tests the prediction head, not AST extraction fidelity.
 
 Underlying dataset rights and license terms remain those of the upstream providers; see the dataset license notice in the published archive.
+
+## Retrospective submitter and style interventions
+
+The following files are byte-identical numerical exports from the current manuscript source. These held-out retrospective analyses use 7,905 pairs and 400 components, with 10,000 shared bootstrap draws and separate five-contrast Bonferroni families. They are not part of the earlier 281 supplementary replay checks.
+
+- [Aggregate performance](submitter_style_aggregate.csv): purged, matched and normalized models; nominal 95% intervals.
+- [Contrasts](submitter_style_contrasts.csv): macro-F1 differences in percentage points with adjusted 99% intervals; the collision-excluded population is a sensitivity analysis.
+- [Language-specific scores](style_by_language.csv): unmasked and normalized inputs.
+- [Secondary lexical comparison](style_secondary_lexical.json): nominal 95% intervals.
+
+Pretrained minus random after submitter purging: +3.023 pp [1.709, 4.321]. After style suppression: +2.492 pp [1.055, 3.983]. The intervals are conditional on fitted models; the style transformation is not semantics-preserving. These aggregate exports do not establish prediction-level reproducibility. Additional frozen predictions, replay inputs and server provenance remain outside the linked Zenodo deposit.
