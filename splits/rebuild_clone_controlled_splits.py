@@ -119,7 +119,7 @@ def self_test():
     assert plan == make_plan(augmented, 2026)
 
     print("[PASS] Transitive overlap grouping")
-    print("[PASS] Original group data unchanged")
+    print("[PASS] Input group data preserved")
     print("[PASS] Deterministic partition construction")
 
 

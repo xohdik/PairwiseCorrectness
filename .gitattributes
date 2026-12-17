@@ -1,0 +1,4 @@
+# Keep the byte sequence used by the study checksums on every platform.
+* -text
+*.gz binary
+*.bz2 binary

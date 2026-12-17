@@ -19,12 +19,9 @@ https://huggingface.co/datasets/bigcode/humanevalpack
 - https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct
 - https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct
 
-This list identifies principal upstream resources and is not
-a complete dependency or redistribution certification.
-
-Third-party datasets and model weights are not bundled in
-this source release candidate. Their respective upstream
-licenses and attribution requirements remain applicable.
+Obtain source programs and pretrained weights from the providers above.
+Their respective licenses and attribution requirements apply. For study
+outputs and trained models, see the [reproduction guide](reproduction/README.md).
 
 DeepSeek model weights are governed by the applicable model
 license, separately from the software repository license.

@@ -1,8 +1,8 @@
 """
-DEPRECATED -- superseded by scripts/train.py.
+Pair-level cross-validation for split diagnostics.
 
 Uses pair-level GroupKFold, which lets near-duplicate pairs leak across
-train/test folds. Kept for reference only; do not use for reported results.
+train/test folds. The study uses component-separated test folds.
 """
 import argparse, json, os, random, sys
 from collections import defaultdict

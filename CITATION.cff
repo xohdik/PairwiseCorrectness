@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the study and record the Git commit used for your analysis."
+title: "Solution Reuse and Evaluation Leakage in Pairwise Code Ranking Across Six Programming Languages"
+type: software
+authors:
+  - family-names: Ologun
+    given-names: S. Babatunde
+    orcid: "https://orcid.org/0009-0000-0391-413X"
+  - family-names: Wang
+    given-names: Qingxian
+    orcid: "https://orcid.org/0000-0002-1688-0941"
+  - family-names: Chen
+    given-names: Bo
+    orcid: "https://orcid.org/0000-0001-6621-2215"
+  - family-names: Wang
+    given-names: Weidong
+    orcid: "https://orcid.org/0000-0002-9417-5121"
+repository-code: "https://github.com/xohdik/PairwiseCorrectness"
+license: MIT

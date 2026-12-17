@@ -179,7 +179,7 @@ def self_test():
 
     print("[PASS] Balance calculation")
     print("[PASS] Transitive constraints survive exclusion")
-    print("[PASS] Original groups unchanged")
+    print("[PASS] Input groups preserved")
 
 
 def build(matched, normalized, near, clone, output, seed):

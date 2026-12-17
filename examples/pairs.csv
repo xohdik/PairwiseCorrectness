@@ -1,0 +1,8 @@
+split,problem_id,left_hash,right_hash,label
+train,p1,a,b,0
+train,p2,c,d,1
+validation,p3,e,f,1
+test,p1,g,a,1
+test,p2,h,i,0
+test,p3,f,j,0
+test,p4,k,l,1

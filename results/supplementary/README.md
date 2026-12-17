@@ -1,6 +1,6 @@
 # Additional analyses
 
-The table summarizes the original additional analyses. The retrospective follow-ups below use separate records.
+The table reports validation, transfer and synthetic controls. The final section describes the retrospective test analyses.
 
 | Analysis | Result |
 | --- | --- |

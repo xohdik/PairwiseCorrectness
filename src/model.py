@@ -1,7 +1,7 @@
 """
-Improved Siamese GAT Model for Code Correctness Detection.
+Siamese graph attention model for pairwise code ranking.
 
-Improvements over v1:
+Architecture:
 1. Multi-layer GAT (configurable depth)
 2. Edge-type-aware attention (3 edge types: sequential, dfg_to_code, dfg_to_dfg)
 3. Attention-based graph pooling (learnable, replaces mean pooling)

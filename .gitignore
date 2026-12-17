@@ -19,3 +19,7 @@ cache/
 outputs/
 /reproduction/donors/results_v1/
 donor_audit_*.zip
+predictions.jsonl
+arm_manifest.json
+/counts.json.bz2
+/overlap.json

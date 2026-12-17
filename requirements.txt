@@ -1,3 +1,6 @@
+# Dependencies for the broader experiment scripts.
+# The split audit uses only Python. Table 2 replay requires NumPy alone.
+# For pinned statistical and parser versions see environment/README.md.
 torch>=2.0
 torch-geometric>=2.4
 transformers>=4.30

@@ -104,7 +104,7 @@ def self_test():
 
     print("[PASS] Inherited code constraints preserved")
     print("[PASS] Specification links grouped transitively")
-    print("[PASS] Original groups unchanged")
+    print("[PASS] Input groups preserved")
     print("[PASS] Deterministic allocation")
 
 

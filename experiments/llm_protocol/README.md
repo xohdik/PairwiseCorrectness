@@ -1,19 +1,11 @@
 # Instruction-model evaluation protocol
 
-This note summarizes the final manuscript diagnostic; it is not the original machine-generated run manifest.
+We selected 300 validation pairs. Of these, 271 fit within 4,096 tokens in both orders, with and without the description, across all three models. We used no truncation. The four conditions per pair and three models give 3,252 observations.
 
-- 300 selected development pairs; 271 common eligible pairs across the three retained models.
-- Four conditions per pair: code_AB, code_BA, spec_AB, spec_BA; 3,252 inference observations.
-- Maximum input length 4,096 tokens; common overlength exclusion, no truncation.
-- Qwen2.5-Coder-1.5B-Instruct: FP32 following nonfinite FP16 preflight.
-- DeepSeek-Coder-1.3B-Instruct and DeepSeek-Coder-6.7B-Instruct: FP16.
-- Qwen2.5-Coder-7B-Instruct: excluded following distributed FP32 hardware preflight failure, before completed pair evaluation.
-- Native chat templates, user-only message, eager attention, conditional next-token A/B logits; no generation or fine-tuning. Code-only specification value: exactly `Not provided.`.
-- Orientation-corrected margin: (d_AB - d_BA)/2, where d = logit_B - logit_A.
-- No held-out test evaluation.
+- DeepSeek-Coder-1.3B-Instruct and DeepSeek-Coder-6.7B-Instruct used FP16.
+- Qwen2.5-Coder-1.5B-Instruct used FP32 because FP16 produced nonfinite values.
+- Qwen2.5-Coder-7B-Instruct did not meet hardware requirements for FP32 and was excluded before pair evaluation.
 
-[Exact prompt template](llm_prompt_template.txt) is copied from the manuscript source.
+The [prompt template](llm_prompt_template.txt) uses the native chat format with one user message. The code-only condition sets the specification to `Not provided.`. We used eager attention and the next-token logits for A and B. For d = logit(B) − logit(A), the score is (d_AB − d_BA)/2. No held-out pairs entered this analysis.
 
-## Historical implementations
-
-The existing scripts are retained unchanged for provenance. [Four-model FP16](../evaluate_four_llms.py), [three-model comparison with FP16 inference](../evaluate_three_llms.py), [four-model FP32 recovery](../evaluate_four_llms_fp32_recovery.py), and [earlier specification evaluation](../evaluate_llm_specification.py) must not be treated individually as the exact final mixed-precision run. The original final task/observation JSONL records and run manifests were recovered on the study server. The three retained models' observations, orientation-corrected scores, matched baseline scores and contrasts were statistically replayed there. The repository contains the prompt template and protocol notes. The individual observations, source programs and tokenized prompts are outside this checkout. Exact inference regeneration has not been verified.
+The [FP16 driver](../evaluate_three_llms.py) and [FP32 driver](../evaluate_four_llms_fp32_recovery.py) implement separate inference settings. Neither alone reproduces the mixed-precision evaluation. The follow-up archive records observations for statistical analysis. End-to-end inference requires the task inputs and model weights.

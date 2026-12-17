@@ -1,6 +1,6 @@
 # Matched solution reuse
 
-The [summary checker](../check_reported_scores.py) works without the original data. The commands below are for a Linux machine with the study inputs. They rebuild training conditions or replay saved predictions. They never use reserved test pairs for fitting or selecting checkpoints.
+To reproduce Table 2 from the included counts, run `python benchmark.py replay` in the repository root with NumPy installed. The commands below are for a Linux machine with the study inputs. They rebuild training conditions or replay saved predictions. They never use reserved test pairs for fitting or selecting checkpoints.
 
 ## Inputs
 
@@ -32,14 +32,21 @@ python reproduction/donors/run.py report
 
 The plan checks membership, labels, exposure and target alignment. To fit only one neural condition, add --model G-AST --k 5 to the gpu command. It runs 12 fits for this model and limit. The full runner reuses completed files after integrity checks. Run one command at a time per output folder. Never commit raw manifests, identifiers, prediction files or checkpoints.
 
-The repository version points to the existing experiment modules and uses a separate file inventory. It keeps a distinct protocol lock to prevent mixing outputs with the original server kit. Use an empty output folder for this runner. The [original matched comparison](../../experiments/matched_donor_pilot.py) uses a previously fitted exact arm. This runner fits both conditions. Its nearest-match seed-42 check uses a tolerance of 0.005001 percentage points against the old two-decimal table. An asterisk marks a difference in that single seed even when the printed row is a three-seed mean.
+Use a separate output directory for each protocol lock. The [nearest-match study](../../experiments/matched_donor_pilot.py) reuses a fitted exact condition. The Table 2 runner fits all four conditions. An asterisk compares the seed-42 nearest contrast with the two-decimal reference, using a tolerance of 0.005001 percentage points. It applies only to that seed, even beside a mean.
 
-## Replay on a machine with saved predictions
+## Replay from saved predictions
 
 ~~~bash
 python reproduction/donors/audit_donor_runs.py
 ~~~
 
-The audit requires the full results folder with the matching checksum inventory, recorded input summaries, arm manifests, predictions and fit files. It recomputes macro-F1 and paired bootstrap intervals without retraining. For outputs created by the earlier server kit, run the audit from inside that kit with its original files intact. To compare the original graph fits, set ORIGINAL_GRAPH_ROOT to the original exposure experiment folder and ORIGINAL_MATCHED_ROOT to the folder containing the original design and nearest-match model outputs. The audit reports the two verified path configuration changes separately and retains their metadata differences in the CSV. Other script mismatches remain warnings. Missing historical files trigger warnings and leave the new replay separate. Each completed audit writes a timestamped ZIP containing only aggregate comparisons and a check log in the working directory.
+Use the runner and checksum inventory associated with the outputs. Keep the input summaries, donor manifests, predictions and fit files together. The audit recomputes macro-F1 and paired bootstrap intervals without retraining. For the graph comparison, point `ORIGINAL_GRAPH_ROOT` to the exact exposure experiment and `ORIGINAL_MATCHED_ROOT` to the design and nearest-match outputs. The audit distinguishes the verified path changes from other script differences. It writes a timestamped ZIP of aggregate comparisons and a check log.
 
-See the [results guide](../../results/solution_reuse/README.md) for the selection rules, inference limits and observed refit differences.
+For an independent check of the component counts, run the following from the repository root with the completed output directory. The export verifies prediction checksums and target order before writing a new file.
+
+~~~bash
+python reproduction/export_counts.py "$DONOR_RESULTS/runs" counts.json.bz2
+python benchmark.py replay counts.json.bz2
+~~~
+
+See the [results guide](../../results/solution_reuse/README.md) for selection rules and variation between fits.

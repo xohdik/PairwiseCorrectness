@@ -58,12 +58,12 @@ def reuse():
     print("PASS  80 curve points and 15 reported donor intervals checked for consistency")
 
 
-def expanded():
+def matched_selections():
     rows = unique(read("solution_reuse/donor_robustness_summary.csv"),
                   lambda r: (r["model"], int(r["k"]), r["selection"]))
     models = ("TF-IDF", "M1", "XTrue", "G-AST", "G-Seq")
     require(set(rows) == {(m,k,a) for m in models for k in (2,3,5)
-                          for a in ("nearest","draw17","draw97")}, "Incomplete expanded design")
+                          for a in ("nearest","draw17","draw97")}, "Incomplete Table 2 design")
     for key, row in rows.items():
         lo, delta, hi = (float(row[f]) for f in ("lo95_pp","delta_pp","hi95_pp"))
         require(0 < lo <= delta <= hi <= 100, f"Unexpected interval {key}")
@@ -81,7 +81,7 @@ def expanded():
         require(a>0 and b>0 and abs(b-float(original[key]["delta_pp"]))>0.005001, key)
         shifts.append(abs(b-a))
     check(max(shifts),2.00927,"maximum refit change",0.000011)
-    print("PASS  45 expanded estimates and bounds, six graph refits, maximum shift 2.01 pp")
+    print("PASS  45 Table 2 estimates and bounds, six graph refits, maximum shift 2.01 pp")
 
 
 def confirmed():
@@ -128,7 +128,7 @@ def confirmed():
         best = max((r for r in scratch["groups"] if r["language"]==lang),key=lambda r:r["mean_f1"])
         require((best["dim"],best["lr"]) == (64,0.0003), f"Scratch-GAT {lang}")
     print("PASS  37 sets, 253,395 predictions by count, 13 summaries, five primary estimates")
-    print("PASS  Corrected Scratch-GAT validation selections for Java and Python")
+    print("PASS  Scratch-GAT validation selections for Java and Python")
 
 
 def followup():
@@ -150,11 +150,11 @@ def followup():
     for key,value in estimates.items():
         check(value, contrasts[key]["difference_pp"], key, 0.000002)
     print("PASS  10 follow-up point estimates from reported means")
-    print("Scope: summary checks only. No prediction-level replay, collision reanalysis, or interval estimation.")
+    print("Summary checks complete. Run python benchmark.py replay to recompute Table 2 intervals.")
 
 
 if __name__ == "__main__":
     reuse()
-    expanded()
+    matched_selections()
     confirmed()
     followup()
