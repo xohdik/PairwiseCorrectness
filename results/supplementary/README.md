@@ -1,16 +1,12 @@
-# Supplementary evidence
+# Additional analyses
 
-Published archive: https://doi.org/10.5281/zenodo.24976475
-
-Supplement SHA-256: `2b58a73504b4042c192fa6ccefc4c304fdd21d1cc628772ff3ed9e1ea4b60779`.
-
-The following selected values summarize the verified experiment outputs. Exact reference results, prediction arrays and replay code are in the published supplementary archive.
+The table summarizes the original additional analyses. The retrospective follow-ups below use separate records.
 
 | Analysis | Result |
 | --- | --- |
 | Component concentration | Largest component: 3.67% of held-out pairs; pretraining advantage after excluding ten largest components: 4.33 percentage points |
 | Submitter-only ranking | Validation macro-F1 0.5826 |
-| Submitter-disjoint vs matched TF-IDF | -0.048 pp; nominal 95% component-bootstrap interval [-0.936, 0.872] pp |
+| Validation TF-IDF after submitter filtering vs matched sampling | -0.048 pp; nominal 95% component-bootstrap interval [-0.936, 0.872] pp |
 | Unmasked TF-IDF | Validation macro-F1 0.616748 |
 | Identifier-masked TF-IDF | 0.616479 |
 | Identifier/comment-masked TF-IDF | 0.616140 |
@@ -28,17 +24,17 @@ There were 25 additional model fits (nine lexical, four random-encoder heads, tw
 
 All 281 supplementary statistical verification checks passed in the study computing environment, including replay after archive extraction. The supplementary replay verifies submitter, lexical and random-encoder metrics and selected contrasts, external transfer metrics and intervals, and synthetic-control metrics. Descriptive component diagnostics and some subgroup and training-composition summaries are provided as aggregate evidence rather than independently replayed.
 
-Interpretation: development analyses are exploratory; component-bootstrap intervals are conditional on fitted models and do not account for every cross-component submitter dependency. The external comparison is descriptive and uses a benchmark examined during development. Synthetic controls establish instrument sensitivity on the planted tasks, not semantic understanding on CodeNet. The graph control tests the prediction head, not AST extraction fidelity.
+The component bootstrap conditions on fitted models. It may miss dependencies between components that share submitters. The external comparison is exploratory. Synthetic controls measure sensitivity to planted signals. The graph control tests the prediction head and bypasses parsing.
 
-Underlying dataset rights and license terms remain those of the upstream providers; see the dataset license notice in the published archive.
+See [dataset licenses](../../THIRD_PARTY.md) for upstream terms.
 
 ## Retrospective submitter and style interventions
 
-The following files are byte-identical numerical exports from the current manuscript source. These held-out retrospective analyses use 7,905 pairs and 400 components, with 10,000 shared bootstrap draws and separate five-contrast Bonferroni families. They are not part of the earlier 281 supplementary replay checks.
+In the retrospective comparison, removing test submitters from training and validation leaves 5,367 training and 1,379 validation pairs. Those two partitions still share 730 submitter IDs. All 7,905 previously examined test pairs remain. A prospective evaluation with all three partitions separated by submitter remains open. These held-out retrospective analyses use 7,905 pairs and 400 components, with 10,000 shared bootstrap draws and separate five-contrast Bonferroni families. They are not part of the earlier 281 supplementary replay checks.
 
 - [Aggregate performance](submitter_style_aggregate.csv): purged, matched and normalized models; nominal 95% intervals.
 - [Contrasts](submitter_style_contrasts.csv): macro-F1 differences in percentage points with adjusted 99% intervals; the collision-excluded population is a sensitivity analysis.
 - [Language-specific scores](style_by_language.csv): unmasked and normalized inputs.
 - [Secondary lexical comparison](style_secondary_lexical.json): nominal 95% intervals.
 
-Pretrained minus random after submitter purging: +3.023 pp [1.709, 4.321]. After style suppression: +2.492 pp [1.055, 3.983]. The intervals are conditional on fitted models; the style transformation is not semantics-preserving. The consolidated deposit includes the follow-up numerical archive with 181,815 frozen predictions, held-out labels, bootstrap arrays, collision flags, reference statistics and source fingerprints. All ten primary follow-up contrasts and five collision-sensitivity contrasts were reproduced from frozen predictions on the study server before export. The archive does not include a standalone follow-up replay script or raw source data.
+Pretrained minus random after submitter purging: +3.023 pp [1.709, 4.321]. After normalizing names, comments and whitespace: +2.492 pp [1.055, 3.983]. The intervals condition on the fitted models. Style transformations can change program behavior. On the study server, we recomputed ten primary follow-up contrasts and five collision-sensitivity contrasts from frozen predictions. This checkout includes summary tables only for these analyses.

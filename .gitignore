@@ -17,3 +17,5 @@ __pycache__/
 checkpoints/
 cache/
 outputs/
+/reproduction/donors/results_v1/
+donor_audit_*.zip

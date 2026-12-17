@@ -1,74 +1,76 @@
 # PairwiseCorrectness
 
-Research implementation for **Evaluation Leakage and Predictive Signals in Pairwise Judge-Acceptance Ranking: A Multilingual Empirical Study.**
+Research code for **Solution Reuse and Evaluation Leakage in Pairwise Code Ranking Across Six Programming Languages**.
 
-The study examines evaluation leakage, pretrained representations, specification correspondence and graph structure in multilingual pairwise judge-acceptance ranking (relative ranking of accepted and wrong-answer implementations, not a correctness guarantee).
+We study whether a ranker can identify the submission an online judge accepted when two programs address the same problem in the same language. Each pair contains one accepted submission and one marked Wrong Answer. Pair construction can expose an accepted program to a model before it encounters that program in a new evaluation pair.
 
-## Confirmatory evaluation
+## Check reported results
 
-- Six programming languages: C, C++, Java, JavaScript, Python and Ruby.
-- Four matched reuse regimes, each containing 39,050 program pairs.
-- 7,905 held-out pairs across 400 connected components.
-- 30 locked neural checkpoints used in the study.
-- 37 prediction sets containing 253,395 frozen predictions.
-- Five primary statistical contrasts with 10,000 shared component-bootstrap resamples.
+Run the table checks from the repository root with Python 3.9 or later. They use the standard library. The second command verifies the file inventory on Linux.
 
-## Repository structure
+~~~bash
+python reproduction/check_reported_scores.py
+sha256sum -c MANIFEST.sha256
+~~~
 
-| Path | Contents |
+The checker recomputes the five primary point estimates from per-seed scores and checks ten follow-up estimates against aggregate means. It also checks the 45 matched comparisons and six graph refit differences. The TF-IDF examples below illustrate why the choice of comparison matters. Estimating intervals from individual predictions requires additional inputs.
+
+| Comparison at reuse limit 5 | Macro-F1 difference in percentage points | What changes |
+|---|---:|---|
+| Random versus component split | +20.00 | Training and evaluation membership |
+| Exact donor versus no donor | +7.76 | Exposure to the problem and its solution on 1,250 fixed targets |
+| Exact versus alternative donor | +6.08 | Which accepted solution appears in training for the same problem |
+
+See the [solution reuse tables](results/solution_reuse/README.md) for the sampling procedure, donor selection and uncertainty. The three estimates have different baselines. The matched estimate pools all six languages.
+
+## Matched solution reuse
+
+The [expanded experiment](results/solution_reuse/donor_robustness_summary.csv) compares the exact solution with three sets of alternatives on 1,250 fixed evaluation pairs per reuse limit. We keep the problem, language, wrong answer, order and labels fixed. The five models, three limits and three selections give 45 estimates. The gains range from 2.055 to 11.228 macro-F1 percentage points. The four neural models use three training seeds each.
+
+The [original estimates](results/solution_reuse/matched_donor.csv) and the [seed-42 graph comparisons](results/solution_reuse/graph_seed42.csv) remain separate. Replaying the original graph predictions recovered the six rounded values. Refitting gave different estimates, all in the same direction. See the [methods and limitations](results/solution_reuse/README.md) and the [runner instructions](reproduction/donors/README.md).
+
+## Study design and held-out evaluation
+
+Each of four reuse limits produces 39,050 pairs across 2,277 CodeNet problems in C, C++, Java, JavaScript, Python and Ruby. The constructions share submissions. We use 31,145 training and validation pairs per limit for split and donor experiments. Only the evaluation with a reuse limit of one on fold 0 supplies the five prespecified contrasts.
+
+- 7,905 test pairs across 400 connected components.
+- 30 neural checkpoints and 37 prediction sets containing 253,395 predictions. Re-evaluating two models with shuffled descriptions across three seeds adds six sets, and TF-IDF adds one.
+- Five primary comparisons with 10,000 shared component-bootstrap draws. Only the pretrained versus random encoder interval excludes zero after adjustment.
+
+## Code and configuration guide
+
+| Path | Purpose |
 | --- | --- |
-| `src/` | Core research implementation |
-| `experiments/` | Experimental and training scripts |
-| `configs/` | Experimental configuration files |
-| `dependencies/` | Bundled parser implementations and licenses |
-| `environment/` | Pinned statistical and parser dependencies |
-| `reproduction/` | Statistical replay implementation |
-| `results/` | Aggregate numerical results and diagnostics |
-| `verification/` | Statistical replay and parser verification records |
+| [datasets](datasets/) and [evaluation](evaluation/) | Submission selection, tokenization and overlap checks |
+| [splits](splits/) | Component construction, screening and fold allocation |
+| [experiments](experiments/) | Experiments and fitting, including the [matched comparison](experiments/matched_donor_pilot.py) |
+| [configs](configs/) | Sampling protocol and original confirmatory template |
+| [reproduction](reproduction/) | Summary checks and statistical replay utilities |
+| [results](results/) and [verification](verification/) | Tables and original study-server verification records |
+| [environment](environment/) and [dependencies](dependencies/) | Statistical and parser environments, parser sources and licenses |
+| [scripts](scripts/) and [src](src/) | Historical experiments and model code. The earlier experiment suite uses a different workflow. |
 
-## Statistical reproduction
+The [sampling protocol](configs/protocol_v1.json) records sampling seed 42. Read the [confirmatory template](configs/protocol_confirmatory.template.json) as a historical record. The template preserves the initial Scratch-GAT settings. After correction of the graph batching order, the [second sweep](experiments/scratch_graph_sweep_v2.py) selected 64 dimensions and learning rate 0.0003 for both Java and Python. See the [validation summary](results/solution_reuse/scratch_graph_summary.json). The template alone does not specify the final checkpoints.
 
-The [statistical reproduction archive](https://doi.org/10.5281/zenodo.24976475) contains confirmatory, supplementary and follow-up numerical evidence, including frozen predictions, reference results, bootstrap arrays and replay implementations for the first two archives.
+Training scripts rely on CodeNet and intermediate study files. In particular, the matched-donor experiment reads cached runs via PAIRWISE_AUDIT_ROOT and CODENET_ROOT. For checks without those inputs, use the reported-score command above. For dataset construction tests, run the following commands from the repository root. The lexical checks require Pygments.
 
-### Confirmatory analysis
+~~~bash
+python -m unittest discover -s tests -v
+python evaluation/audit_normalized_overlap.py --self-test
+python evaluation/audit_near_duplicates.py --self-test
+for script in splits/*.py
+do
+    python "$script" --self-test || exit 1
+done
+~~~
 
-Download and extract `PairwiseCorrectness_Statistical_Artifacts.tar.gz` from the archive. From the extracted directory, using Python 3.9.25:
+## Scope of reproduction
 
-```bash
-python -m pip install -r requirements.txt
-sha256sum -c MANIFEST.sha256
-bash reproduce.sh /path/to/new/output
-```
+This checkout includes source, configuration, aggregate tables and verification records. It excludes the source datasets, split manifests, cached representations, model weights, individual predictions and bootstrap arrays. The commands above check the included numbers. Recomputing statistical intervals requires the underlying records.
 
-The archive contains 156,200 pair-list records across four reuse regimes, partition assignments, held-out labels and 253,395 frozen predictions. The replay reproduced the four performance tables, five primary contrasts, component-bootstrap weights and 50,000 bootstrap contrast values exactly in the study computing environment.
+For users with the original local research files, [the confirmatory launcher](reproduction/reproduce_statistics.sh) takes an extracted statistical release and a new output path. The [additional analyses launcher](reproduction/replay_revision_archive.sh) takes the separate revision archive and a new output path. Use the corresponding pinned dependencies and an output path outside the input folder. On the study server, replay verified 50,000 bootstrap contrast values and 281 additional checks. These checks do not establish independent reproduction on another machine.
 
-### Supplementary analyses
-
-Download and extract `PairwiseCorrectness_Supplementary_Artifacts.tar.gz` from the same deposit. In the extracted `revision_supplement` directory, use the Python version specified in `environment.json`:
-
-```bash
-python -m pip install -r requirements.txt
-sha256sum -c MANIFEST.sha256
-python reproduce_revision.py /path/to/new/output
-```
-
-Alternatively, after installing the archive's pinned dependencies, use the [archive replay launcher](reproduction/replay_revision_archive.sh) with the downloaded archive and a new output directory. The launcher verifies the archive SHA-256 and internal manifest.
-
-The supplementary evidence covers component concentration, submitter overlap, lexical shortcut controls, five random encoder initializations, nine primary-model external-transfer runs and twelve synthetic instrument-sensitivity runs. Statistical replay verified 281 numerical checks in the study computing environment, including after archive extraction.
-
-Both replay commands require an output directory that does not exist and is outside the extracted archive. Statistical replay recalculates metrics and uncertainty intervals from recorded predictions; it does not retrain models or regenerate predictions. Some descriptive diagnostics are provided as aggregate evidence.
-
-## Archive scope and provenance
-
-The consolidated deposit also includes `PairwiseCorrectness_Followup_Artifacts.tar.gz` (SHA-256 `a1ed233c72c5edad9a11dec5c87c861451eac95d12c1c049e6a4729b642f4e17`). It contains 23 frozen prediction sets (181,815 predictions), held-out labels, integer component indices, shared bootstrap arrays, collision flags, 3,252 instruction-model observations, matched baseline scores and reference results. All ten primary follow-up contrasts, five collision-sensitivity contrasts, three instruction-model evaluations and four matched baselines passed statistical replay on the study server before numerical export. The follow-up archive includes a checksum manifest and numerical inputs but no standalone follow-up replay script. Full end-to-end retraining, inference reproduction and independent-machine reproduction are not claimed. Original extraction paths and replay script names are preserved for compatibility. Retain the dataset license notice.
-
-The latest manuscript's [submitter and style aggregate tables](results/supplementary/README.md#retrospective-submitter-and-style-interventions) and [LLM protocol notes](experiments/llm_protocol/README.md) are also available here. These tables are manuscript numerical exports; the associated frozen numerical evidence is in the follow-up archive.
-
-## Results and verification
-
-Aggregate performance tables and statistical contrasts are available in [results](results/), including the [supplementary findings](results/supplementary/README.md). Development analyses are exploratory, and the external benchmark was examined during development. Synthetic positive controls measure instrument sensitivity rather than real-world semantic reasoning.
-
-The verification records also document AST parser smoke tests across six languages and DFG extraction smoke tests across four languages.
+The [submitter and style analyses](results/supplementary/README.md#retrospective-submitter-and-style-interventions) and [instruction-model diagnostics](experiments/llm_protocol/README.md) are follow-ups. Their individual observations and a standalone follow-up replay program are outside this checkout. HumanEvalFix was examined while designing the study, so its results are exploratory.
 
 ## License and upstream resources
 
